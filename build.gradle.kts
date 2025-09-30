@@ -1,21 +1,24 @@
 plugins {
-    kotlin("jvm") version "2.2.10"
+    kotlin("jvm") version "1.9.25"
+    id("org.jetbrains.compose") version "1.7.0"
 }
 
-group = "org.example"
-version = "1.0-SNAPSHOT"
-
 repositories {
+    google()
     mavenCentral()
+    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
+    implementation(compose.desktop.currentOs)
+    // Add serial library if needed
+    implementation("com.fazecast:jSerialComm:2.10.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0") // use same version as coroutines-core
 }
 
-tasks.test {
-    useJUnitPlatform()
-}
-kotlin {
-    jvmToolchain(21)
+compose.desktop {
+    application {
+        mainClass = "MainKt"
+    }
 }
